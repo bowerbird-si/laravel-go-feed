@@ -1,0 +1,76 @@
+tagline = "RSS 2.0, Atom 1.0, and JSON Feed 1.1 builder and HTTP responses for Laravel for Go."
+lead = "Build one typed feed model and render spec-validated RSS 2.0, Atom 1.0, and JSON Feed 1.1 documents with UTC timestamps, enclosures, and Laravel for Go HTTP responses."
+install = "go get github.com/bowerbird-si/laravel-go-feed"
+
+[[feature]]
+title = "Three formats from one model"
+text = "Construct `feed.Feed` and `feed.Item` once and render RSS 2.0, Atom 1.0 (RFC 4287), and JSON Feed 1.1 with `Render`, `RenderRSS`, `RenderAtom`, and `RenderJSON`."
+
+[[feature]]
+title = "Protocol validation"
+text = "Validates `http(s)` URLs, absolute Atom IRIs, RFC 9110 MIME types, BCP 47 language tags, XML-safe RSS GUIDs, required Atom timestamps and authors, unique JSON Feed item IDs, UTC dates (`1970-9999`), and XML/HTML escaping."
+
+[[feature]]
+title = "Rich entries and enclosures"
+text = "Supports summaries, HTML and plain-text bodies, categories, structured authors, and media enclosures (`<enclosure>`, Atom enclosure links, and JSON Feed attachments)."
+
+[[feature]]
+title = "Zero-dependency core plus Laravel adapter"
+text = "The root `feed` package uses only the Go standard library and builds on 32-bit targets; `laravelfeed` returns `200 OK` `*web.Response` values with exact `Content-Type`, `nosniff`, and configurable `Cache-Control`."
+
+[[example]]
+title = "Render all three formats"
+text = "Build a `feed.Feed` with a validated UTC timestamp and render RSS 2.0, Atom 1.0, and JSON Feed 1.1."
+lang = "go"
+code = """
+published, err := feed.TimestampFromYMDHMS(2026, 12, 14, 12, 0, 0)
+if err != nil {
+	return err
+}
+entry := feed.NewItem(
+	"https://example.com/updates/first",
+	"First update",
+	"https://example.com/updates/first",
+).
+	WithSummary("The first news update.").
+	WithContentText("Welcome to our news feed.").
+	WithPublished(published)
+
+f := feed.New("News", "https://example.com", "Updates from the site.").
+	WithAuthor(feed.NewAuthor("Editorial team")).
+	AddItem(entry)
+
+for _, format := range []feed.Format{feed.FormatRSS, feed.FormatAtom, feed.FormatJSON} {
+	body, err := f.Render(format)
+	if err != nil {
+		return err
+	}
+	fmt.Println(format.ContentType(), len(body))
+}
+"""
+
+[[example]]
+title = "Serve feeds from Laravel for Go routes"
+text = "Mount `/feed.xml`, `/atom.xml`, and `/feed.json` from one shared `feed.Feed`."
+lang = "go"
+code = """
+routes := []struct {
+	path   string
+	format feed.Format
+}{
+	{"/feed.xml", feed.FormatRSS},
+	{"/atom.xml", feed.FormatAtom},
+	{"/feed.json", feed.FormatJSON},
+}
+for _, entry := range routes {
+	perFormat := base.Clone().WithSelfURL("https://example.com" + entry.path)
+	format := entry.format
+	route.Get(entry.path, func(*web.Request) *web.Response {
+		res, err := laravelfeed.Response(perFormat, format)
+		if err != nil {
+			return web.Text("feed error").WithStatus(http.StatusInternalServerError)
+		}
+		return res
+	})
+}
+"""
