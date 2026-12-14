@@ -26,8 +26,12 @@ func Response(f *feed.Feed, format feed.Format) (*web.Response, error) {
 }
 
 // ResponseWithCacheControl renders f in the requested format as a 200 OK
-// [*web.Response] with a validated custom Cache-Control header, the format's
+// [*web.Response] with a custom Cache-Control header, the format's
 // Content-Type, and X-Content-Type-Options: nosniff.
+//
+// CacheControl is checked for non-blank ASCII HTTP field-value syntax (no CR,
+// LF, control bytes, or non-ASCII bytes); the caller supplies valid directive
+// semantics.
 func ResponseWithCacheControl(f *feed.Feed, format feed.Format, cacheControl string) (*web.Response, error) {
 	if !validHeaderValue(cacheControl) {
 		return nil, ErrInvalidCacheControl

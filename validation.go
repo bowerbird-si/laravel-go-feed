@@ -198,7 +198,7 @@ func validNonHTTPScheme(scheme string) bool {
 			return false
 		}
 	}
-	if strings.EqualFold(scheme, "javascript") || strings.EqualFold(scheme, "data") {
+	if equalFoldASCII(scheme, "javascript") || equalFoldASCII(scheme, "data") {
 		return false
 	}
 	return true
@@ -241,7 +241,7 @@ func validPathQueryFragment(tail string) bool {
 }
 
 func isHTTPScheme(scheme string) bool {
-	return strings.EqualFold(scheme, "http") || strings.EqualFold(scheme, "https")
+	return equalFoldASCII(scheme, "http") || equalFoldASCII(scheme, "https")
 }
 
 func iriCharacters(value string, allowBrackets bool) bool {
@@ -410,7 +410,7 @@ func validLanguageTag(value string) bool {
 		return false
 	}
 	for _, tag := range grandfatheredLanguageTags {
-		if strings.EqualFold(tag, value) {
+		if equalFoldASCII(tag, value) {
 			return true
 		}
 	}
@@ -422,7 +422,7 @@ func validLanguageTag(value string) bool {
 		}
 	}
 
-	if strings.EqualFold(parts[0], "x") {
+	if equalFoldASCII(parts[0], "x") {
 		if len(parts) < 2 {
 			return false
 		}
@@ -493,7 +493,7 @@ func validLanguageTag(value string) bool {
 		}
 	}
 
-	if i < len(parts) && strings.EqualFold(parts[i], "x") {
+	if i < len(parts) && equalFoldASCII(parts[i], "x") {
 		i++
 		privCount := 0
 		for i < len(parts) && len(parts[i]) >= 1 && len(parts[i]) <= 8 && allASCIIAlnum(parts[i]) {
@@ -657,4 +657,16 @@ func toASCIILower(b byte) byte {
 		return b + ('a' - 'A')
 	}
 	return b
+}
+
+func equalFoldASCII(a, b string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := 0; i < len(a); i++ {
+		if toASCIILower(a[i]) != toASCIILower(b[i]) {
+			return false
+		}
+	}
+	return true
 }

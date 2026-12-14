@@ -193,7 +193,7 @@ func (f *Feed) Clone() *Feed {
 		cp.Updated = &u
 	}
 	cp.Authors = slices.Clone(f.Authors)
-	if len(f.Items) > 0 {
+	if f.Items != nil {
 		cp.Items = make([]Item, len(f.Items))
 		for idx, item := range f.Items {
 			itemCopy := item

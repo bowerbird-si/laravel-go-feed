@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"unicode/utf8"
 )
 
 const jsonFeedVersion = "https://jsonfeed.org/version/1.1"
@@ -49,6 +50,9 @@ func renderJSON(f *Feed) (string, error) {
 	seen := make(map[string]struct{}, len(f.Items))
 	items := make([]jsonItem, 0, len(f.Items))
 	for _, item := range f.Items {
+		if !utf8.ValidString(item.ID) {
+			return "", ErrInvalidItemID
+		}
 		if _, exists := seen[item.ID]; exists {
 			return "", ErrDuplicateItemID
 		}

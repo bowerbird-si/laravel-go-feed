@@ -1,5 +1,5 @@
 tagline = "RSS 2.0, Atom 1.0, and JSON Feed 1.1 builder and HTTP responses for Laravel for Go."
-lead = "Build one typed feed model and render spec-validated RSS 2.0, Atom 1.0, and JSON Feed 1.1 documents with UTC timestamps, enclosures, and Laravel for Go HTTP responses."
+lead = "Build one typed feed model and render validated RSS 2.0, Atom 1.0, and JSON Feed 1.1 documents with UTC timestamps, enclosures, and Laravel for Go HTTP responses."
 install = "go get github.com/bowerbird-si/laravel-go-feed"
 
 [[feature]]
@@ -8,7 +8,7 @@ text = "Construct `feed.Feed` and `feed.Item` once and render RSS 2.0, Atom 1.0 
 
 [[feature]]
 title = "Protocol validation"
-text = "Validates `http(s)` URLs, absolute Atom IRIs, RFC 9110 MIME types, BCP 47 language tags, XML-safe RSS GUIDs, required Atom timestamps and authors, unique JSON Feed item IDs, UTC dates (`1970-9999`), and XML/HTML escaping."
+text = "Validates `http(s)` URLs, absolute Atom IRIs, `type/subtype` MIME types, BCP 47 tag syntax, XML-safe RSS GUIDs, required Atom timestamps and authors, unique valid-UTF-8 JSON Feed item IDs, UTC dates (`1970-9999`), and XML/HTML escaping."
 
 [[feature]]
 title = "Rich entries and enclosures"

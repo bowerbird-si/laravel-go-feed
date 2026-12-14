@@ -997,6 +997,36 @@ func TestAtomIDMIMELanguageRSSDescriptionAndGUIDRegressions(t *testing.T) {
 		t.Fatalf("got %v, want ErrInvalidItemID", err)
 	}
 
+	// JSON Feed rejects malformed UTF-8 item IDs so invalid bytes cannot collide
+	// with U+FFFD after JSON serialization.
+	badJSONIDFeed := feed.New("News", homeURL, "Site news").
+		AddItem(feed.NewItem("post\xff", "First", entryURL)).
+		AddItem(feed.NewItem("post\ufffd", "Second", entryURL))
+	if _, err := badJSONIDFeed.RenderJSON(); !errors.Is(err, feed.ErrInvalidItemID) {
+		t.Fatalf("got %v, want ErrInvalidItemID for invalid UTF-8 JSON item ID", err)
+	}
+
+	// ASCII-only case folding: reject Unicode fold lookalikes (long s, Kelvin K)
+	// while accepting ordinary ASCII uppercase.
+	_, err = feed.New("News", "http\u017f://example.com/", "Site news").RenderRSS()
+	assertFieldErr(t, err, feed.ErrInvalidURL, "feed.link")
+	_, err = feed.New("News", homeURL, "Site news").
+		WithAuthor(feed.NewAuthor("Editorial team")).
+		WithUpdated(ts).
+		WithID("http\u017f://example.com/").
+		RenderAtom()
+	assertFieldErr(t, err, feed.ErrInvalidAtomID, "feed.id")
+	if _, err := feed.New("News", homeURL, "Site news").
+		WithLanguage("i-\u212alingon").
+		RenderJSON(); !errors.Is(err, feed.ErrInvalidLanguage) {
+		t.Fatalf("got %v, want ErrInvalidLanguage for Kelvin K language tag", err)
+	}
+	if _, err := feed.New("News", "HTTPS://example.com", "Site news").
+		WithLanguage("I-KLINGON").
+		RenderJSON(); err != nil {
+		t.Fatalf("rejected ASCII uppercase scheme/language: %v", err)
+	}
+
 	// Unknown format and nil feed fail cleanly.
 	if _, err := feed.New("News", homeURL, "Site news").Render(feed.Format("unknown")); !errors.Is(err, feed.ErrInvalidFormat) {
 		t.Fatalf("got %v, want ErrInvalidFormat", err)

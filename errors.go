@@ -36,9 +36,9 @@ var (
 	// ErrDuplicateItemID indicates two items share an identifier in a JSON Feed.
 	ErrDuplicateItemID = errors.New("JSON Feed item identifiers must be unique")
 
-	// ErrInvalidItemID indicates an item identifier contains characters that
-	// cannot be represented verbatim in RSS XML.
-	ErrInvalidItemID = errors.New("item identifier contains characters invalid in XML")
+	// ErrInvalidItemID indicates an item identifier contains invalid UTF-8 bytes
+	// or characters that cannot be represented verbatim in RSS XML.
+	ErrInvalidItemID = errors.New("item identifier contains invalid UTF-8 or non-XML characters")
 
 	// ErrInvalidMIMEType indicates an enclosure MIME type is not a valid RFC 9110
 	// type/subtype media type.
