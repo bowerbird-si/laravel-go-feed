@@ -6,7 +6,7 @@
 
 RSS 2.0, Atom 1.0, and JSON Feed 1.1 builder and HTTP responses for Laravel for Go. Build one typed feed and render validated XML or JSON responses for every syndication format.
 
-The root `feed` package uses only the Go standard library and builds on 32-bit `GOARCH=386`. The `laravelfeed` subpackage returns Laravel for Go v0.3.0 `*web.Response` values.
+The root `feed` package uses only the Go standard library and builds on 32-bit `GOARCH=386`. The `laravelfeed` subpackage returns Laravel for Go v0.4.0 `*web.Response` values.
 
 ## Quick start
 
@@ -70,7 +70,7 @@ Read [Getting started](docs/getting-started.md), the [cookbook](docs/cookbook.md
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-feed` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
+| `github.com/bowerbird-si/laravel-go-feed` | `go.laravel.com` v0.4.0 | v0.4.0 | v0.4.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
