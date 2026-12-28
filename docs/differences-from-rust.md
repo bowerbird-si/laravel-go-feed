@@ -7,7 +7,7 @@
 In Rust, `laravel-rust-feed` gates HTTP response helpers behind the default `laravel` Cargo feature. In Go, the module splits cleanly into two packages:
 
 - `github.com/bowerbird-si/laravel-go-feed` (`package feed`): framework-free core with zero external dependencies, compatible with `GOARCH=386`.
-- `github.com/bowerbird-si/laravel-go-feed/laravelfeed` (`package laravelfeed`): Laravel for Go v0.3.0 `*web.Response` helpers (`Response`, `ResponseWithCacheControl`, `RSSResponse`, `AtomResponse`, `JSONResponse`).
+- `github.com/bowerbird-si/laravel-go-feed/laravelfeed` (`package laravelfeed`): Laravel for Go v0.7.0 `*web.Response` helpers (`Response`, `ResponseWithCacheControl`, `RSSResponse`, `AtomResponse`, `JSONResponse`).
 
 ## Sentinel errors and `FieldError`
 
